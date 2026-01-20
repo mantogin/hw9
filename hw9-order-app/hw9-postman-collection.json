@@ -1,0 +1,141 @@
+{
+	"info": {
+		"_postman_id": "3c71ef93-c0bd-491a-8db8-c4cb6c144db4",
+		"name": "hw9-postman-collection",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "50241720",
+		"_collection_link": "https://mantogin-2217932.postman.co/workspace/Anton-Malmygin's-Workspace~da479b08-9671-4a9a-8f34-a9a19ba5c590/collection/50241720-3c71ef93-c0bd-491a-8db8-c4cb6c144db4?action=share&source=collection_link&creator=50241720"
+	},
+	"item": [
+		{
+			"name": "createOrder1",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"const { v4: uuidv4 } = require('uuid');\r",
+							"const xRequestId = uuidv4(); \r",
+							"pm.collectionVariables.set(\"xRequestId\", xRequestId);\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "X-Request-Id",
+						"value": "{{xRequestId}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"accountNumber\": 1,\r\n    \"сost\": 50\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{baseUrl}}:8003/orders",
+					"protocol": "http",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"port": "8003",
+					"path": [
+						"orders"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "createOrder2",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "X-Request-Id",
+						"value": "{{xRequestId}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"accountNumber\": 1,\r\n    \"сost\": 50\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{baseUrl}}:8003/orders",
+					"protocol": "http",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"port": "8003",
+					"path": [
+						"orders"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					"console.log(\"---------------------------------------\");\r",
+					"console.log(\"URL: \" + pm.request.url.toString());\r",
+					"console.log(\"--- REQUEST ---\");\r",
+					"console.log(\"Method: \" + pm.request.method);\r",
+					"console.log(\"Headers: \" + JSON.stringify(pm.request.headers));\r",
+					"if (pm.request.body) {\r",
+					"    console.log(\"Body: \" + pm.request.body.toString());\r",
+					"} else {\r",
+					"    console.log(\"Body: \");\r",
+					"}"
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					"console.log(\"--- RESPONSE ---\");\r",
+					"console.log(\"Status: \" + pm.response.code);\r",
+					"console.log(\"Body: \" + pm.response.text());\r",
+					"console.log(\"---------------------------------------\");"
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "arch.homework"
+		},
+		{
+			"key": "xRequestId",
+			"value": ""
+		}
+	]
+}
